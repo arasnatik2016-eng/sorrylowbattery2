@@ -1,0 +1,29 @@
+name: Tweak Derleyici (Theos)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Depoyu Klonla
+      uses: actions/checkout@v3
+
+    - name: Theos Ortamını Kur
+      uses: Randomblock1/theos-action@v1
+      with:
+        theos-sdks: 'https://github.com/theos/sdks'
+
+    - name: .DEB Dosyasını Derle
+      run: |
+        make package FINALPACKAGE=1
+
+    - name: Derlenen .DEB Dosyasını Çıkart (Yükle)
+      uses: actions/upload-artifact@v3
+      with:
+        name: SorryLowBattery2-DEB
+        path: packages/*.deb
