@@ -1,0 +1,9 @@
+Package: com.aras.sorrylowbattery2
+Name: SorryLowBattery 2
+Depends: mobilesubstrate
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Şarj yüzdenizi Ayarlar'dan istediğiniz gibi sahte bir değerle değiştirin!
+Maintainer: arasnegro
+Author: arasnegro
+Section: Tweaks
